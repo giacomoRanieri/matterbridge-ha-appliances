@@ -1,0 +1,50 @@
+{
+  "name": "matterbridge-ha-appliances",
+  "version": "1.0.0",
+  "description": "Matterbridge dynamic platform plugin to expose Home Assistant local appliances (Bosch Home Connect Direct & Samsung LocalThings) as native Matter 1.2+ Dishwasher and LaundryWasher devices",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Giacomo Ranieri",
+    "url": "https://github.com/giacomoRanieri"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giacomoRanieri/matterbridge-ha-appliances.git"
+  },
+  "type": "module",
+  "main": "dist/module.js",
+  "types": "dist/module.d.ts",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "matterbridge",
+    "matterbridge-plugin",
+    "matter",
+    "home-assistant",
+    "homeconnect",
+    "localthings",
+    "dishwasher",
+    "laundry-washer"
+  ],
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.14",
+    "matterbridge": "^3.11.7",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "peerDependencies": {
+    "matterbridge": ">=3.11.0"
+  }
+}

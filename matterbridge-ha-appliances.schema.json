@@ -1,0 +1,99 @@
+{
+  "title": "Home Assistant Local Appliances",
+  "description": "Expose Bosch (homeconnect_ws) and Samsung (localthings) local appliances from Home Assistant as native Matter 1.2+ Dishwasher and LaundryWasher devices.",
+  "type": "object",
+  "required": ["haUrl", "haToken"],
+  "properties": {
+    "name": {
+      "description": "Plugin name",
+      "type": "string",
+      "readOnly": true
+    },
+    "type": {
+      "description": "Plugin type",
+      "type": "string",
+      "readOnly": true
+    },
+    "version": {
+      "description": "Plugin version",
+      "type": "string",
+      "readOnly": true
+    },
+    "haUrl": {
+      "title": "Home Assistant WebSocket/HTTP URL",
+      "description": "URL of your Home Assistant instance (e.g. ws://127.0.0.1:8123)",
+      "type": "string",
+      "default": "ws://127.0.0.1:8123"
+    },
+    "haToken": {
+      "title": "Home Assistant Long-Lived Access Token",
+      "description": "Long-lived access token generated in Home Assistant Profile -> Security",
+      "type": "string",
+      "default": ""
+    },
+    "rejectUnauthorized": {
+      "title": "Verify TLS Certificate",
+      "description": "Reject self-signed TLS certificates when using wss://",
+      "type": "boolean",
+      "default": false
+    },
+    "reconnectIntervalMs": {
+      "title": "Base Reconnect Interval (ms)",
+      "type": "number",
+      "default": 5000,
+      "minimum": 1000
+    },
+    "dishwasher": {
+      "title": "Dishwasher (homeconnect_ws)",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "name": { "type": "string", "default": "Dishwasher" },
+        "serial": { "type": "string", "default": "BOSCH-DISHWASHER-01" },
+        "powerSwitchEntity": { "type": "string", "default": "switch.dishwasher_power" },
+        "operationStateEntity": { "type": "string", "default": "sensor.dishwasher_operation_state" },
+        "activeProgramEntity": { "type": "string", "default": "sensor.dishwasher_active_program" },
+        "selectedProgramEntity": { "type": "string", "default": "select.dishwasher_selected_program" },
+        "remainingTimeEntity": { "type": "string", "default": "sensor.dishwasher_remaining_program_time" },
+        "programPhaseEntity": { "type": "string", "default": "sensor.dishwasher_program_phase" },
+        "doorEntity": { "type": "string", "default": "binary_sensor.dishwasher_door" },
+        "aquastopEntity": { "type": "string", "default": "binary_sensor.dishwasher_aquastop_occurred" },
+        "startButtonEntity": { "type": "string", "default": "button.dishwasher_start" },
+        "abortButtonEntity": { "type": "string", "default": "button.dishwasher_abort" }
+      }
+    },
+    "laundryWasher": {
+      "title": "Laundry Washer (localthings)",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "name": { "type": "string", "default": "Laundry Washer" },
+        "serial": { "type": "string", "default": "SAMSUNG-WASHER-01" },
+        "powerBinarySensorEntity": { "type": "string", "default": "binary_sensor.washer_power" },
+        "runningBinarySensorEntity": { "type": "string", "default": "binary_sensor.washer_running" },
+        "machineStateEntity": { "type": "string", "default": "sensor.washer_machine_state" },
+        "progressEntity": { "type": "string", "default": "sensor.washer_progress" },
+        "completionTimeEntity": { "type": "string", "default": "sensor.washer_completion_time" },
+        "estimatedFinishEntity": { "type": "string", "default": "sensor.washer_estimated_finish" },
+        "cycleSelectEntity": { "type": "string", "default": "select.washer_cycle" },
+        "temperatureSelectEntity": { "type": "string", "default": "select.washer_wash_temperature" },
+        "spinSpeedSelectEntity": { "type": "string", "default": "select.washer_spin_speed" },
+        "rinseCyclesSelectEntity": { "type": "string", "default": "select.washer_rinse_cycles" },
+        "alarmCodeEntity": { "type": "string", "default": "sensor.washer_alarm_code" },
+        "startButtonEntity": { "type": "string", "default": "button.washer_start" },
+        "pauseButtonEntity": { "type": "string", "default": "button.washer_pause" },
+        "stopButtonEntity": { "type": "string", "default": "button.washer_stop" }
+      }
+    },
+    "debug": {
+      "description": "Enable debug logging",
+      "type": "boolean",
+      "default": false
+    },
+    "unregisterOnShutdown": {
+      "description": "Unregister all devices on shutdown",
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
